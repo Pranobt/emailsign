@@ -1,5 +1,9 @@
 window.SIGNATURES = [
   {
+    "name": "Tanish Shetty",
+    "url": "https://pranobt.github.io/emailsign/TanishS.html"
+  },
+  {
     "name": "Vinit Gawade",
     "url": "https://pranobt.github.io/emailsign/VinitG.html"
   },

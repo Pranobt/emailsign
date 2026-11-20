@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finnovate Advisory Fee Calculator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finnovate Advisory Fee Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #fafafa; }</style>
+<style>
+    #feeCalculatorHost {
       --primary: #009356;
       --primary-dark: #007a47;
       --primary-soft: #e6f6ee;
@@ -23,11 +24,11 @@
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    * { box-sizing: border-box; }
+    #feeCalculatorHost * { box-sizing: border-box; }
 
-    html, body {
+    #feeCalculatorHost {
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
         radial-gradient(circle at 50% -10%, rgba(0, 147, 86, 0.07), transparent 55%),
@@ -35,37 +36,42 @@
       padding: 40px 20px;
     }
 
-    .page {
+    #feeCalculatorHost .page {
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
     }
 
-    .page-header {
+    #feeCalculatorHost .page-header {
       text-align: center;
       margin-bottom: 24px;
     }
 
-    .logo {
+    #feeCalculatorHost .logo {
       height: 26px;
       margin: 0 auto 20px;
       display: block;
     }
 
-    h1 {
+    #feeCalculatorHost h1 {
       font-size: 22px;
       font-weight: 700;
       margin: 0 0 6px;
       color: var(--text);
     }
 
-    .subtitle {
+    #feeCalculatorHost .subtitle {
       font-size: 14px;
       color: var(--text-muted);
       margin: 0;
     }
 
-    .container {
+    #feeCalculatorHost .last-edited {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    #feeCalculatorHost .container {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -73,23 +79,23 @@
       padding: 32px;
     }
 
-    .calc-layout {
+    #feeCalculatorHost .calc-layout {
       display: grid;
       grid-template-columns: 360px 1fr;
       gap: 32px;
       align-items: start;
     }
 
-    .calc-inputs, .calc-results {
+    #feeCalculatorHost .calc-inputs, #feeCalculatorHost .calc-results {
       min-width: 0;
     }
 
-    .calc-results {
+    #feeCalculatorHost .calc-results {
       border-left: 1px solid var(--border);
       padding-left: 32px;
     }
 
-    h2.section-title {
+    #feeCalculatorHost h2.section-title {
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
@@ -98,9 +104,9 @@
       margin: 28px 0 14px;
     }
 
-    h2.section-title:first-child { margin-top: 0; }
+    #feeCalculatorHost h2.section-title:first-child { margin-top: 0; }
 
-    label {
+    #feeCalculatorHost label {
       font-size: 13px;
       font-weight: 600;
       color: var(--text);
@@ -108,9 +114,9 @@
       margin-bottom: 6px;
     }
 
-    select, input[type="text"], input[type="number"] {
+    #feeCalculatorHost select, #feeCalculatorHost input[type="text"], #feeCalculatorHost input[type="number"] {
       width: 100%;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       padding: 11px 12px;
       margin-bottom: 18px;
       border-radius: var(--radius-sm);
@@ -121,18 +127,18 @@
       transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
 
-    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+    #feeCalculatorHost select:focus, #feeCalculatorHost input[type="text"]:focus, #feeCalculatorHost input[type="number"]:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    input:disabled {
+    #feeCalculatorHost input:disabled {
       background-color: var(--bg);
       cursor: not-allowed;
     }
 
-    select {
+    #feeCalculatorHost select {
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -140,14 +146,13 @@
       padding-right: 36px;
     }
 
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
+    #feeCalculatorHost input[type="number"]::-webkit-outer-spin-button, #feeCalculatorHost input[type="number"]::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"] { -moz-appearance: textfield; }
+    #feeCalculatorHost input[type="number"] { -moz-appearance: textfield; }
 
-    .words-display {
+    #feeCalculatorHost .words-display {
       font-size: 12px;
       font-style: italic;
       color: var(--text-muted);
@@ -155,20 +160,20 @@
       margin-bottom: 14px;
     }
 
-    .field-row {
+    #feeCalculatorHost .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
 
-    .field-row label {
+    #feeCalculatorHost .field-row label {
       display: flex;
       align-items: flex-end;
       min-height: 34px;
       line-height: 1.3;
     }
 
-    .segmented {
+    #feeCalculatorHost .segmented {
       position: relative;
       display: flex;
       padding: 4px;
@@ -178,7 +183,7 @@
       margin-bottom: 18px;
     }
 
-    .segmented-input {
+    #feeCalculatorHost .segmented-input {
       position: absolute;
       opacity: 0;
       width: 1px;
@@ -186,7 +191,7 @@
       pointer-events: none;
     }
 
-    .segmented-label {
+    #feeCalculatorHost .segmented-label {
       flex: 1;
       margin: 0;
       text-align: center;
@@ -199,18 +204,18 @@
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
 
-    .segmented-input:checked + .segmented-label {
+    #feeCalculatorHost .segmented-input:checked + .segmented-label {
       background: var(--primary-soft);
       color: var(--primary-dark);
       box-shadow: var(--shadow-sm);
     }
 
-    .segmented-input:focus-visible + .segmented-label {
+    #feeCalculatorHost .segmented-input:focus-visible + .segmented-label {
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    button.primary {
-      font-family: 'Inter', sans-serif;
+    #feeCalculatorHost button.primary {
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       width: 100%;
       padding: 13px;
       background-color: var(--primary);
@@ -224,10 +229,10 @@
       transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    button.primary:hover { background-color: var(--primary-dark); }
-    button.primary:active { transform: scale(0.98); }
+    #feeCalculatorHost button.primary:hover { background-color: var(--primary-dark); }
+    #feeCalculatorHost button.primary:active { transform: scale(0.98); }
 
-    .result {
+    #feeCalculatorHost .result {
       margin: 0;
       padding: 8px 0;
       font-size: 14px;
@@ -235,28 +240,28 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .result:last-of-type { border-bottom: none; }
+    #feeCalculatorHost .result:last-of-type { border-bottom: none; }
 
-    .highlight {
+    #feeCalculatorHost .highlight {
       font-weight: 700;
       color: var(--primary-dark);
     }
 
-    .stat-grid {
+    #feeCalculatorHost .stat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 20px;
     }
 
-    .stat-card {
+    #feeCalculatorHost .stat-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px 16px;
     }
 
-    .stat-label {
+    #feeCalculatorHost .stat-label {
       font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -265,23 +270,23 @@
       margin-bottom: 6px;
     }
 
-    .stat-value {
+    #feeCalculatorHost .stat-value {
       font-size: 17px;
       font-weight: 700;
       color: var(--text);
     }
 
-    .stat-value.accent { color: var(--primary-dark); }
+    #feeCalculatorHost .stat-value.accent { color: var(--primary-dark); }
 
-    .view-toggle {
+    #feeCalculatorHost .view-toggle {
       display: flex;
       gap: 8px;
       margin-top: 24px;
       margin-bottom: 14px;
     }
 
-    .toggle-btn {
-      font-family: 'Inter', sans-serif;
+    #feeCalculatorHost .toggle-btn {
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       padding: 8px 16px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -293,19 +298,19 @@
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    .toggle-btn.active {
+    #feeCalculatorHost .toggle-btn.active {
       background: var(--primary-soft);
       color: var(--primary-dark);
       border-color: var(--primary-soft);
     }
 
-    .toggle-btn:active { transform: scale(0.97); }
+    #feeCalculatorHost .toggle-btn:active { transform: scale(0.97); }
 
-    .table-scroll {
+    #feeCalculatorHost .table-scroll {
       overflow-x: auto;
     }
 
-    table {
+    #feeCalculatorHost table {
       width: 100%;
       min-width: 700px;
       table-layout: auto;
@@ -313,14 +318,14 @@
       font-size: 12.5px;
     }
 
-    th, td {
+    #feeCalculatorHost th, #feeCalculatorHost td {
       padding: 9px 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    thead th {
+    #feeCalculatorHost thead th {
       background: var(--bg);
       color: var(--text-muted);
       font-weight: 700;
@@ -329,12 +334,12 @@
       letter-spacing: 0.04em;
     }
 
-    tbody tr:hover { background: rgba(0, 147, 86, 0.035); }
-    tbody tr:last-child td { border-bottom: none; }
+    #feeCalculatorHost tbody tr:hover { background: rgba(0, 147, 86, 0.035); }
+    #feeCalculatorHost tbody tr:last-child td { border-bottom: none; }
 
-    .cell-value { display: inline-block; }
+    #feeCalculatorHost .cell-value { display: inline-block; }
 
-    .sub-label {
+    #feeCalculatorHost .sub-label {
       display: block;
       font-size: 11px;
       font-weight: 400;
@@ -342,7 +347,7 @@
       margin-top: 2px;
     }
 
-    .pill {
+    #feeCalculatorHost .pill {
       display: inline-flex;
       align-items: center;
       padding: 3px 10px;
@@ -351,32 +356,31 @@
       font-weight: 700;
     }
 
-    .pill.billed { background: var(--primary-soft); color: var(--primary-dark); }
-    .pill.nobill { background: #f4f4f5; color: var(--text-muted); }
+    #feeCalculatorHost .pill.billed { background: var(--primary-soft); color: var(--primary-dark); }
+    #feeCalculatorHost .pill.nobill { background: #f4f4f5; color: var(--text-muted); }
 
-    .note {
+    #feeCalculatorHost .note {
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 16px;
       line-height: 1.5;
     }
 
-    .extra-lumpsum-row {
+    #feeCalculatorHost .extra-lumpsum-row {
       display: flex;
       gap: 8px;
       align-items: center;
       margin-bottom: 10px;
     }
 
-    .extra-lumpsum-row select,
-    .extra-lumpsum-row input {
+    #feeCalculatorHost .extra-lumpsum-row select, #feeCalculatorHost .extra-lumpsum-row input {
       margin-bottom: 0;
     }
 
-    .extra-lumpsum-row select { flex: 1.3; }
-    .extra-lumpsum-row input { flex: 1; }
+    #feeCalculatorHost .extra-lumpsum-row select { flex: 1.3; }
+    #feeCalculatorHost .extra-lumpsum-row input { flex: 1; }
 
-    .remove-btn {
+    #feeCalculatorHost .remove-btn {
       flex: 0 0 auto;
       width: 34px;
       height: 34px;
@@ -390,11 +394,11 @@
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    .remove-btn:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-    .remove-btn:active { transform: scale(0.95); }
+    #feeCalculatorHost .remove-btn:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    #feeCalculatorHost .remove-btn:active { transform: scale(0.95); }
 
-    .secondary-btn {
-      font-family: 'Inter', sans-serif;
+    #feeCalculatorHost .secondary-btn {
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       width: 100%;
       padding: 10px;
       background: var(--surface);
@@ -408,12 +412,12 @@
       transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    .secondary-btn:hover { background: var(--primary-soft); border-color: var(--primary-soft); }
-    .secondary-btn:active { transform: scale(0.98); }
+    #feeCalculatorHost .secondary-btn:hover { background: var(--primary-soft); border-color: var(--primary-soft); }
+    #feeCalculatorHost .secondary-btn:active { transform: scale(0.98); }
 
-    .pdf-btn {
+    #feeCalculatorHost .pdf-btn {
       margin-left: auto;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
       padding: 8px 16px;
       border: 1px solid var(--primary);
       background: var(--surface);
@@ -425,12 +429,65 @@
       transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    .pdf-btn:hover { background: var(--primary-soft); }
-    .pdf-btn:active { transform: scale(0.97); }
+    #feeCalculatorHost .pdf-btn:hover { background: var(--primary-soft); }
+    #feeCalculatorHost .pdf-btn:active { transform: scale(0.97); }
+
+    #feeCalculatorHost .rate-btn {
+      margin-left: auto;
+      font-family: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    #feeCalculatorHost .rate-btn.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-soft); }
+    #feeCalculatorHost .rate-btn:active { transform: scale(0.97); }
+    #feeCalculatorHost .rate-btn + .pdf-btn { margin-left: 0; }
+
+    #feeCalculatorHost .rate-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    #feeCalculatorHost .rate-panel[hidden] { display: none; }
+    #feeCalculatorHost .rate-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    #feeCalculatorHost .rate-reset {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #feeCalculatorHost .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+    #feeCalculatorHost .rate-grid label { font-size: 11.5px; color: var(--text-muted); }
+    #feeCalculatorHost .rate-grid input { margin-bottom: 0; }
+    #feeCalculatorHost .rate-hint { font-size: 12px; color: var(--text-muted); margin: 10px 0 0; }
+    #feeCalculatorHost .rate-note { font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+    #feeCalculatorHost .rate-note b { color: var(--text); }
 
     @media (max-width: 1000px) {
-      .calc-layout { grid-template-columns: 1fr; }
-      .calc-results {
+      #feeCalculatorHost .calc-layout { grid-template-columns: 1fr; }
+      #feeCalculatorHost .calc-results {
         border-left: none;
         padding-left: 0;
         border-top: 1px solid var(--border);
@@ -440,22 +497,22 @@
     }
 
     @media (max-width: 640px) {
-      .container { padding: 20px; }
-      .field-row { grid-template-columns: 1fr; }
+      #feeCalculatorHost .container { padding: 20px; }
+      #feeCalculatorHost .field-row { grid-template-columns: 1fr; }
 
-      .table-scroll { overflow-x: visible; }
-      table, thead, tbody, th, td, tr { display: block; }
-      table { table-layout: auto; min-width: 0; }
-      thead { display: none; }
+      #feeCalculatorHost .table-scroll { overflow-x: visible; }
+      #feeCalculatorHost table, #feeCalculatorHost thead, #feeCalculatorHost tbody, #feeCalculatorHost th, #feeCalculatorHost td, #feeCalculatorHost tr { display: block; }
+      #feeCalculatorHost table { table-layout: auto; min-width: 0; }
+      #feeCalculatorHost thead { display: none; }
 
-      tbody tr {
+      #feeCalculatorHost tbody tr {
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
         margin-bottom: 10px;
         padding: 4px 12px;
       }
 
-      tbody tr td {
+      #feeCalculatorHost tbody tr td {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -466,9 +523,9 @@
         white-space: normal;
       }
 
-      tbody tr td:last-child { border-bottom: none; }
+      #feeCalculatorHost tbody tr td:last-child { border-bottom: none; }
 
-      tbody tr td::before {
+      #feeCalculatorHost tbody tr td::before {
         content: attr(data-label);
         font-weight: 700;
         font-size: 10.5px;
@@ -480,72 +537,82 @@
     }
 
     @media print {
-      * {
+      #feeCalculatorHost * {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      html, body { background: #fff; padding: 0; font-size: 12px; }
-      .page { max-width: 100%; }
+      #feeCalculatorHost { background: #fff; padding: 0; font-size: 12px; }
+      #feeCalculatorHost .page { max-width: 100%; }
 
-      .container {
+      #feeCalculatorHost .container {
         box-shadow: none;
         border: none;
         padding: 0;
       }
 
-      .page-header { margin-bottom: 8px; }
-      .logo { height: 18px; margin-bottom: 6px; }
-      h1 { font-size: 16px; margin-bottom: 2px; }
-      .subtitle { font-size: 11px; }
+      #feeCalculatorHost .page-header { margin-bottom: 8px; }
+      #feeCalculatorHost .logo { height: 18px; margin-bottom: 6px; }
+      #feeCalculatorHost h1 { font-size: 16px; margin-bottom: 2px; }
+      #feeCalculatorHost .subtitle { font-size: 11px; }
 
-      .calc-layout { grid-template-columns: 240px 1fr; gap: 16px; }
-      .calc-results { border-left: 1px solid var(--border); padding-left: 16px; }
+      #feeCalculatorHost .calc-layout { grid-template-columns: 240px 1fr; gap: 16px; }
+      #feeCalculatorHost .calc-results { border-left: 1px solid var(--border); padding-left: 16px; }
 
-      button.primary, .pdf-btn, .toggle-btn, .remove-btn, .secondary-btn {
+      #feeCalculatorHost button.primary, #feeCalculatorHost .pdf-btn, #feeCalculatorHost .toggle-btn, #feeCalculatorHost .remove-btn, #feeCalculatorHost .secondary-btn, #feeCalculatorHost .rate-btn, #feeCalculatorHost .rate-panel {
         display: none !important;
       }
 
-      .extra-lumpsum-section:has(#extra-lumpsum-list:empty) { display: none; }
+      #feeCalculatorHost .extra-lumpsum-section:has(#extra-lumpsum-list:empty) { display: none; }
 
-      h2.section-title { margin: 8px 0 4px; font-size: 10.5px; }
-      label { font-size: 10.5px; margin-bottom: 2px; }
-      select, input[type="text"], input[type="number"] {
+      #feeCalculatorHost h2.section-title { margin: 8px 0 4px; font-size: 10.5px; }
+      #feeCalculatorHost label { font-size: 10.5px; margin-bottom: 2px; }
+      #feeCalculatorHost select, #feeCalculatorHost input[type="text"], #feeCalculatorHost input[type="number"] {
         padding: 5px 8px;
         margin-bottom: 6px;
         font-size: 11px;
       }
-      .words-display { display: none; }
-      .radio-row, .segmented { margin-bottom: 8px; }
-      .segmented-label { padding: 5px 8px; font-size: 11px; }
+      #feeCalculatorHost .words-display { display: none; }
+      #feeCalculatorHost .radio-row, #feeCalculatorHost .segmented { margin-bottom: 8px; }
+      #feeCalculatorHost .segmented-label { padding: 5px 8px; font-size: 11px; }
 
-      .stat-grid { margin-top: 8px; gap: 6px; }
-      .stat-card { padding: 8px 10px; }
-      .stat-label { font-size: 8.5px; margin-bottom: 3px; }
-      .stat-value { font-size: 13px; }
-      .note { font-size: 10px; margin-top: 8px; }
+      #feeCalculatorHost .stat-grid { margin-top: 8px; gap: 6px; }
+      #feeCalculatorHost .stat-card { padding: 8px 10px; }
+      #feeCalculatorHost .stat-label { font-size: 8.5px; margin-bottom: 3px; }
+      #feeCalculatorHost .stat-value { font-size: 13px; }
+      #feeCalculatorHost .note { font-size: 10px; margin-top: 8px; }
 
-      .table-scroll { overflow-x: visible; }
-      table { min-width: 0; font-size: 10.5px; }
-      th, td { padding: 5px 6px; white-space: nowrap; }
+      #feeCalculatorHost .table-scroll { overflow-x: visible; }
+      #feeCalculatorHost table { min-width: 0; font-size: 10.5px; }
+      #feeCalculatorHost th, #feeCalculatorHost td { padding: 5px 6px; white-space: nowrap; }
 
       @page { size: A4 landscape; margin: 10mm; }
     }
   </style>
 </head>
 <body>
+<div id="feeCalculatorHost">
   <div class="page">
     <div class="page-header">
       <img class="logo" src="https://www.finnovate.in/assets/images/logo.svg" alt="Finnovate">
       <h1>Finnovate Advisory Fee Calculator</h1>
       <p class="subtitle">Estimate advisory fees, GST, and quarterly billing schedules</p>
+      <p class="subtitle last-edited">Last edited: 03 Nov 2026, 11:48 AM IST</p>
     </div>
 
     <div class="container">
       <div class="calc-layout">
         <div class="calc-inputs">
+          <label>Portfolio Type</label>
+          <div class="segmented" role="radiogroup" aria-label="Portfolio type">
+            <input type="radio" id="type-multi" class="segmented-input" name="assetType" value="multi" checked>
+            <label for="type-multi" class="segmented-label">Multi Assets</label>
+            <input type="radio" id="type-stocks" class="segmented-input" name="assetType" value="stocks">
+            <label for="type-stocks" class="segmented-label">Stocks Only</label>
+          </div>
+
           <label for="adv-lumpsum">Lumpsum Investment (₹)</label>
-          <input type="text" id="adv-lumpsum" value="1,00,00,000" oninput="formatAmountInput(this, 'adv-lumpWords')">
+          <input type="text" id="adv-lumpsum" value="1,00,00,000" oninput="feeCalc.formatAmountInput(this, 'adv-lumpWords')">
           <div class="words-display" id="adv-lumpWords"></div>
 
           <div class="field-row">
@@ -573,7 +640,7 @@
           </div>
 
           <label for="adv-sip">Monthly SIP Amount (₹)</label>
-          <input type="text" id="adv-sip" value="2,00,000" oninput="formatAmountInput(this, 'adv-sipWords'); toggleSipTiming()">
+          <input type="text" id="adv-sip" value="2,00,000" oninput="feeCalc.formatAmountInput(this, 'adv-sipWords'); feeCalc.toggleSipTiming()">
           <div class="words-display" id="adv-sipWords"></div>
 
           <div id="sip-timing-group">
@@ -600,38 +667,60 @@
           <div class="extra-lumpsum-section">
             <h2 class="section-title">Additional Lumpsums (optional)</h2>
             <div id="extra-lumpsum-list"></div>
-            <button type="button" class="secondary-btn" onclick="addLumpsumRow()">+ Add Lumpsum</button>
+            <button type="button" class="secondary-btn" onclick="feeCalc.addLumpsumRow()">+ Add Lumpsum</button>
           </div>
 
           <h2 class="section-title">Advance Billing</h2>
           <label for="adv-advance">Fee Paid in Advance (₹)</label>
-          <input type="text" id="adv-advance" value="1,00,000" oninput="formatAmountInput(this, 'adv-advanceWords')">
+          <input type="text" id="adv-advance" value="1,00,000" oninput="feeCalc.formatAmountInput(this, 'adv-advanceWords')">
           <div class="words-display" id="adv-advanceWords"></div>
 
-          <button class="primary" onclick="calculateAdvanceFee()">Calculate Fee</button>
+          <button class="primary" onclick="feeCalc.calculateAdvanceFee()">Calculate Fee</button>
         </div>
 
         <div class="calc-results">
           <div class="stat-grid" id="adv-summary"></div>
 
           <div class="view-toggle">
-            <button type="button" class="toggle-btn active" data-view="quarter" onclick="setView('quarter')">Quarterly</button>
-            <button type="button" class="toggle-btn" data-view="month" onclick="setView('month')">Monthly</button>
-            <button type="button" class="pdf-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+            <button type="button" class="toggle-btn active" data-view="quarter" onclick="feeCalc.setView('quarter')">Quarterly</button>
+            <button type="button" class="toggle-btn" data-view="month" onclick="feeCalc.setView('month')">Monthly</button>
+            <button type="button" class="rate-btn" id="rate-btn" onclick="feeCalc.toggleRatePanel()">Slab Rates</button>
+            <button type="button" class="pdf-btn" onclick="feeCalc.downloadPDF()">⬇ Download PDF</button>
+          </div>
+
+          <div class="rate-panel" id="rate-panel" hidden>
+            <div class="rate-panel-head">
+              <span>Slab Rates (% p.a.) &mdash; edit to offer a discount</span>
+              <button type="button" class="rate-reset" onclick="feeCalc.resetRates()">Reset to standard</button>
+            </div>
+            <div class="rate-grid" id="rate-grid"></div>
+            <p class="rate-hint">Changes apply immediately and are used in the table and the PDF.</p>
           </div>
 
           <div id="adv-tableContainer"></div>
+          <div class="rate-note" id="adv-rateNote"></div>
           <div class="note">
             Note: No invoice is raised for a quarter until the cumulative accrued fee exceeds the fee paid in advance.
             Once crossed, only the amount over and above the advance is billed for that quarter (plus 18% GST), and every
             quarter thereafter is billed in full.
+            Multi Assets includes Mutual Funds, ETFs, SIF, Stocks, Bonds, Gold, Silver, REITs, InvITs, other PMS and AIF.
+            Bond investments carry an additional one-time 0.50% of the transaction value in the year of investment,
+            which is not part of AUA and is not included here.
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
+<script>
+(function () {
+  /* Every tool's inline <script> is evaluated in the launcher's ONE global
+     scope, so a bare top-level `let cfg` or `function fmt` here would collide
+     with the same name in another tool - and a duplicate `let` is a hard
+     SyntaxError that kills whichever tool loads second. Everything stays
+     private in this closure; only the handlers the markup calls are published,
+     under one namespace. */
+
     function fmt(n) {
       return Math.round(n).toLocaleString('en-IN');
     }
@@ -693,6 +782,62 @@
       };
     }
 
+    const STANDARD_SLABS = {
+      multi: [
+        { upper: 20000000, rate: 1.00 },
+        { upper: 50000000, rate: 0.90 },
+        { upper: 100000000, rate: 0.85 },
+        { upper: Infinity, rate: 0.75 }
+      ],
+      stocks: [
+        { upper: 20000000, rate: 1.50 },
+        { upper: 50000000, rate: 1.30 },
+        { upper: 100000000, rate: 1.15 },
+        { upper: Infinity, rate: 1.00 }
+      ]
+    };
+    const SLAB_LABELS = ['₹50L - ₹2Cr', '₹2Cr - ₹5Cr', '₹5Cr - ₹10Cr', 'Above ₹10Cr'];
+    const TYPE_LABELS = { multi: 'Multi Assets', stocks: 'Stocks Only' };
+
+    function assetType() {
+      return document.querySelector('input[name="assetType"]:checked').value;
+    }
+
+    // Standard rates, overridden by whatever is typed in the Slab Rates panel
+    function getSlabs() {
+      return STANDARD_SLABS[assetType()].map((s, i) => {
+        const el = document.getElementById('rate-' + i);
+        const v = el ? parseFloat(el.value) : NaN;
+        return { upper: s.upper, rate: isFinite(v) && v >= 0 ? v : s.rate };
+      });
+    }
+
+    function renderRateInputs() {
+      document.getElementById('rate-grid').innerHTML = STANDARD_SLABS[assetType()].map((s, i) =>
+        `<div><label for="rate-${i}">${SLAB_LABELS[i]}</label>`
+        + `<input type="number" id="rate-${i}" step="0.01" min="0" value="${s.rate}" oninput="feeCalc.onRateEdit()"></div>`
+      ).join('');
+    }
+
+    function recalcIfShown() {
+      if (lastCalc) calculateAdvanceFee();
+    }
+
+    function toggleRatePanel() {
+      const panel = document.getElementById('rate-panel');
+      panel.hidden = !panel.hidden;
+      document.getElementById('rate-btn').classList.toggle('active', !panel.hidden);
+    }
+
+    function resetRates() {
+      renderRateInputs();
+      recalcIfShown();
+    }
+
+    function onRateEdit() {
+      recalcIfShown();
+    }
+
     let lastCalc = null;
     let currentView = 'quarter';
 
@@ -721,12 +866,7 @@
       const startYear = parseInt($('adv-startyear').value) || new Date().getFullYear();
       const fixedFee = 40000;
       const fixedThreshold = 5000000;
-      const slabs = [
-        { upper: 20000000, rate: 1 },
-        { upper: 50000000, rate: 0.65 },
-        { upper: 100000000, rate: 0.60 },
-        { upper: Infinity, rate: 0.50 }
-      ];
+      const slabs = getSlabs();
       const advancePaid = parseAmt('adv-advance');
       const cfg = { fixedFee, fixedThreshold, slabs };
 
@@ -736,6 +876,7 @@
       if (lumpsum <= 0 && sip <= 0) {
         summaryEl.innerHTML = '<div class="result">Please enter a valid lumpsum or SIP amount.</div>';
         tableEl.innerHTML = '';
+        $('adv-rateNote').innerHTML = '';
         lastCalc = null;
         return;
       }
@@ -802,6 +943,12 @@
       `;
 
       const baseline = { cal: monthLabel(startMonthIdx, startYear, 0), lumpsum };
+
+      const std = STANDARD_SLABS[assetType()];
+      const customised = slabs.some((s, i) => s.rate !== std[i].rate);
+      $('adv-rateNote').innerHTML = `<b>Rates applied (${TYPE_LABELS[assetType()]}${customised ? ', customised' : ''}):</b> `
+        + `Up to ₹50L flat ₹${fmt(fixedFee)} p.a.; `
+        + slabs.map((s, i) => `${SLAB_LABELS[i]} ${s.rate}%`).join(', ');
 
       lastCalc = { monthly, quarterRows, baseline };
       renderTable();
@@ -878,7 +1025,7 @@
       row.className = 'extra-lumpsum-row';
       row.innerHTML = `
         <select class="extra-month">${buildMonthOptions()}</select>
-        <input type="text" class="extra-amount" placeholder="e.g., 10,00,000" oninput="formatAmountOnly(this)">
+        <input type="text" class="extra-amount" placeholder="e.g., 10,00,000" oninput="feeCalc.formatAmountOnly(this)">
         <button type="button" class="remove-btn" onclick="this.parentElement.remove()" aria-label="Remove">✕</button>
       `;
       list.appendChild(row);
@@ -900,6 +1047,26 @@
 
     initStartMonth();
     toggleSipTiming();
-  </script>
+    renderRateInputs();
+    document.querySelectorAll('input[name="assetType"]').forEach(r => r.addEventListener('change', () => {
+      renderRateInputs();
+      recalcIfShown();
+    }));
+
+  window.feeCalc = {
+    formatAmountInput: formatAmountInput,
+    formatAmountOnly: formatAmountOnly,
+    toggleSipTiming: toggleSipTiming,
+    addLumpsumRow: addLumpsumRow,
+    calculateAdvanceFee: calculateAdvanceFee,
+    setView: setView,
+    downloadPDF: downloadPDF,
+    toggleRatePanel: toggleRatePanel,
+    resetRates: resetRates,
+    onRateEdit: onRateEdit,
+  };
+})();
+</script>
+</div>
 </body>
 </html>

@@ -127,6 +127,11 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
+    input:disabled {
+      background-color: var(--bg);
+      cursor: not-allowed;
+    }
+
     select {
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -163,26 +168,45 @@
       line-height: 1.3;
     }
 
-    .radio-row {
+    .segmented {
+      position: relative;
       display: flex;
-      gap: 24px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       margin-bottom: 18px;
     }
 
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--text);
-      cursor: pointer;
+    .segmented-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
     }
 
-    .radio-option input[type="radio"] {
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
+    .segmented-label {
+      flex: 1;
+      margin: 0;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 8px;
       cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .segmented-input:checked + .segmented-label {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .segmented-input:focus-visible + .segmented-label {
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     button.primary {
@@ -277,19 +301,23 @@
 
     .toggle-btn:active { transform: scale(0.97); }
 
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
-      table-layout: fixed;
+      min-width: 700px;
+      table-layout: auto;
       border-collapse: collapse;
       font-size: 12.5px;
     }
 
     th, td {
-      padding: 9px 8px;
+      padding: 9px 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      white-space: normal;
-      overflow-wrap: break-word;
+      white-space: nowrap;
     }
 
     thead th {
@@ -333,6 +361,73 @@
       line-height: 1.5;
     }
 
+    .extra-lumpsum-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .extra-lumpsum-row select,
+    .extra-lumpsum-row input {
+      margin-bottom: 0;
+    }
+
+    .extra-lumpsum-row select { flex: 1.3; }
+    .extra-lumpsum-row input { flex: 1; }
+
+    .remove-btn {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .remove-btn:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .remove-btn:active { transform: scale(0.95); }
+
+    .secondary-btn {
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      padding: 10px;
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .secondary-btn:hover { background: var(--primary-soft); border-color: var(--primary-soft); }
+    .secondary-btn:active { transform: scale(0.98); }
+
+    .pdf-btn {
+      margin-left: auto;
+      font-family: 'Inter', sans-serif;
+      padding: 8px 16px;
+      border: 1px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .pdf-btn:hover { background: var(--primary-soft); }
+    .pdf-btn:active { transform: scale(0.97); }
+
     @media (max-width: 1000px) {
       .calc-layout { grid-template-columns: 1fr; }
       .calc-results {
@@ -348,8 +443,9 @@
       .container { padding: 20px; }
       .field-row { grid-template-columns: 1fr; }
 
+      .table-scroll { overflow-x: visible; }
       table, thead, tbody, th, td, tr { display: block; }
-      table { table-layout: auto; }
+      table { table-layout: auto; min-width: 0; }
       thead { display: none; }
 
       tbody tr {
@@ -367,6 +463,7 @@
         padding: 8px 0;
         border-bottom: 1px solid var(--border);
         text-align: right;
+        white-space: normal;
       }
 
       tbody tr td:last-child { border-bottom: none; }
@@ -380,6 +477,59 @@
         color: var(--text-muted);
         text-align: left;
       }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html, body { background: #fff; padding: 0; font-size: 12px; }
+      .page { max-width: 100%; }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+
+      .page-header { margin-bottom: 8px; }
+      .logo { height: 18px; margin-bottom: 6px; }
+      h1 { font-size: 16px; margin-bottom: 2px; }
+      .subtitle { font-size: 11px; }
+
+      .calc-layout { grid-template-columns: 240px 1fr; gap: 16px; }
+      .calc-results { border-left: 1px solid var(--border); padding-left: 16px; }
+
+      button.primary, .pdf-btn, .toggle-btn, .remove-btn, .secondary-btn {
+        display: none !important;
+      }
+
+      .extra-lumpsum-section:has(#extra-lumpsum-list:empty) { display: none; }
+
+      h2.section-title { margin: 8px 0 4px; font-size: 10.5px; }
+      label { font-size: 10.5px; margin-bottom: 2px; }
+      select, input[type="text"], input[type="number"] {
+        padding: 5px 8px;
+        margin-bottom: 6px;
+        font-size: 11px;
+      }
+      .words-display { display: none; }
+      .radio-row, .segmented { margin-bottom: 8px; }
+      .segmented-label { padding: 5px 8px; font-size: 11px; }
+
+      .stat-grid { margin-top: 8px; gap: 6px; }
+      .stat-card { padding: 8px 10px; }
+      .stat-label { font-size: 8.5px; margin-bottom: 3px; }
+      .stat-value { font-size: 13px; }
+      .note { font-size: 10px; margin-top: 8px; }
+
+      .table-scroll { overflow-x: visible; }
+      table { min-width: 0; font-size: 10.5px; }
+      th, td { padding: 5px 6px; white-space: nowrap; }
+
+      @page { size: A4 landscape; margin: 10mm; }
     }
   </style>
 </head>
@@ -400,7 +550,7 @@
 
           <div class="field-row">
             <div>
-              <label for="adv-startmonth">Lumpsum Investment Month</label>
+              <label for="adv-startmonth">Lumpsum Month</label>
               <select id="adv-startmonth">
                 <option value="0">January</option>
                 <option value="1">February</option>
@@ -409,7 +559,7 @@
                 <option value="4">May</option>
                 <option value="5">June</option>
                 <option value="6">July</option>
-                <option value="7" selected>August</option>
+                <option value="7">August</option>
                 <option value="8">September</option>
                 <option value="9">October</option>
                 <option value="10">November</option>
@@ -418,18 +568,22 @@
             </div>
             <div>
               <label for="adv-startyear">Year</label>
-              <input type="number" id="adv-startyear" value="2026">
+              <input type="number" id="adv-startyear">
             </div>
           </div>
 
           <label for="adv-sip">Monthly SIP Amount (₹)</label>
-          <input type="text" id="adv-sip" value="2,00,000" oninput="formatAmountInput(this, 'adv-sipWords')">
+          <input type="text" id="adv-sip" value="2,00,000" oninput="formatAmountInput(this, 'adv-sipWords'); toggleSipTiming()">
           <div class="words-display" id="adv-sipWords"></div>
 
-          <label>SIP Start Timing</label>
-          <div class="radio-row">
-            <label class="radio-option"><input type="radio" name="sipTiming" value="next" checked> Next month</label>
-            <label class="radio-option"><input type="radio" name="sipTiming" value="same"> Same month as lumpsum</label>
+          <div id="sip-timing-group">
+            <label>SIP Start Timing</label>
+            <div class="segmented" role="radiogroup" aria-label="SIP start timing">
+              <input type="radio" id="sip-next" class="segmented-input" name="sipTiming" value="next" checked>
+              <label for="sip-next" class="segmented-label">Next month</label>
+              <input type="radio" id="sip-same" class="segmented-input" name="sipTiming" value="same">
+              <label for="sip-same" class="segmented-label">Same as lumpsum</label>
+            </div>
           </div>
 
           <div class="field-row">
@@ -441,6 +595,12 @@
               <label for="adv-years">Number of Years</label>
               <input type="number" id="adv-years" value="1">
             </div>
+          </div>
+
+          <div class="extra-lumpsum-section">
+            <h2 class="section-title">Additional Lumpsums (optional)</h2>
+            <div id="extra-lumpsum-list"></div>
+            <button type="button" class="secondary-btn" onclick="addLumpsumRow()">+ Add Lumpsum</button>
           </div>
 
           <h2 class="section-title">Advance Billing</h2>
@@ -457,6 +617,7 @@
           <div class="view-toggle">
             <button type="button" class="toggle-btn active" data-view="quarter" onclick="setView('quarter')">Quarterly</button>
             <button type="button" class="toggle-btn" data-view="month" onclick="setView('month')">Monthly</button>
+            <button type="button" class="pdf-btn" onclick="downloadPDF()">⬇ Download PDF</button>
           </div>
 
           <div id="adv-tableContainer"></div>
@@ -541,6 +702,11 @@
       if (lastCalc) renderTable();
     }
 
+    function toggleSipTiming() {
+      const sip = parseFloat((document.getElementById('adv-sip').value || '').replace(/[^\d.]/g, '')) || 0;
+      document.getElementById('sip-timing-group').style.display = sip > 0 ? 'block' : 'none';
+    }
+
     function calculateAdvanceFee() {
       const $ = id => document.getElementById(id);
       const parseAmt = id => parseFloat(($(id).value || '').replace(/[^\d.]/g, '')) || 0;
@@ -556,7 +722,7 @@
       const fixedFee = 40000;
       const fixedThreshold = 5000000;
       const slabs = [
-        { upper: 20000000, rate: 0.75 },
+        { upper: 20000000, rate: 1 },
         { upper: 50000000, rate: 0.65 },
         { upper: 100000000, rate: 0.60 },
         { upper: Infinity, rate: 0.50 }
@@ -574,10 +740,17 @@
         return;
       }
 
+      const extras = {};
+      document.querySelectorAll('.extra-lumpsum-row').forEach(row => {
+        const m = parseInt(row.querySelector('.extra-month').value) || 0;
+        const amt = parseFloat((row.querySelector('.extra-amount').value || '').replace(/[^\d.]/g, '')) || 0;
+        if (m > 0 && amt > 0) extras[m] = (extras[m] || 0) + amt;
+      });
+
       const months = years * 12;
       const aua = [sipTiming === 'same' ? lumpsum + sip : lumpsum];
       for (let t = 1; t <= months; t++) {
-        aua.push(aua[t - 1] * (1 + monthlyRate / 100) + sip);
+        aua.push(aua[t - 1] * (1 + monthlyRate / 100) + sip + (extras[t] || 0));
       }
 
       const monthly = [];
@@ -588,13 +761,14 @@
         const monthFee = fee / 12;
         monthCumulative += monthFee;
         const cal = monthLabel(startMonthIdx, startYear, t);
-        monthly.push({ month: t, cal, aua: aua[t], avgAua, fee: monthFee, cumulativeFee: monthCumulative, label });
+        monthly.push({ month: t, cal, aua: aua[t], avgAua, fee: monthFee, cumulativeFee: monthCumulative, label, extra: extras[t] || 0 });
       }
 
       const quarters = [];
       for (let q = 0; q < months / 3; q++) {
         const qm = monthly.slice(q * 3, q * 3 + 3);
         const fee = qm.reduce((s, m) => s + m.fee, 0);
+        const extraInQtr = qm.reduce((s, m) => s + m.extra, 0);
         const labels = [...new Set(qm.map(m => m.label))];
         const first = qm[0].cal, last = qm[qm.length - 1].cal;
         const rangeLabel = first.year === last.year ? `${first.short} - ${last.short}` : `${first.full} - ${last.full}`;
@@ -603,7 +777,8 @@
           rangeLabel,
           auaEnd: qm[qm.length - 1].aua,
           rateLabel: labels.length === 1 ? labels[0] : 'Blended',
-          fee
+          fee,
+          extraInQtr
         });
       }
 
@@ -636,14 +811,14 @@
       const tableEl = document.getElementById('adv-tableContainer');
       if (!lastCalc) { tableEl.innerHTML = ''; return; }
 
-      let tableHTML = '<table><thead><tr>';
+      let tableHTML = '<div class="table-scroll"><table><thead><tr>';
       if (currentView === 'quarter') {
         tableHTML += '<th>Quarter</th><th>AUA</th><th>Rate</th><th>Qtr Fee</th><th>Cumulative</th>'
           + '<th>Status</th><th>Billed</th><th>GST</th><th>Total</th></tr></thead><tbody>';
         lastCalc.quarterRows.forEach(r => {
           tableHTML += `<tr>
             <td data-label="Quarter"><span class="cell-value">Q${r.index}<span class="sub-label">(${r.rangeLabel})</span></span></td>
-            <td data-label="AUA">₹${fmt(r.auaEnd)}</td>
+            <td data-label="AUA"><span class="cell-value">₹${fmt(r.auaEnd)}${r.extraInQtr > 0 ? `<span class="sub-label">+ ₹${fmt(r.extraInQtr)} lumpsum</span>` : ''}</span></td>
             <td data-label="Rate">${r.rateLabel}</td>
             <td data-label="Qtr Fee">₹${fmt(r.fee)}</td>
             <td data-label="Cumulative">₹${fmt(r.cumulativeFee)}</td>
@@ -666,7 +841,7 @@
         lastCalc.monthly.forEach(m => {
           tableHTML += `<tr>
             <td data-label="Month">${m.cal.full}</td>
-            <td data-label="AUA">₹${fmt(m.aua)}</td>
+            <td data-label="AUA"><span class="cell-value">₹${fmt(m.aua)}${m.extra > 0 ? `<span class="sub-label">+ ₹${fmt(m.extra)} lumpsum</span>` : ''}</span></td>
             <td data-label="Avg AUA">₹${fmt(m.avgAua)}</td>
             <td data-label="Rate">${m.label}</td>
             <td data-label="Monthly Fee">₹${fmt(m.fee)}</td>
@@ -674,9 +849,57 @@
           </tr>`;
         });
       }
-      tableHTML += '</tbody></table>';
+      tableHTML += '</tbody></table></div>';
       tableEl.innerHTML = tableHTML;
     }
+
+    function initStartMonth() {
+      const now = new Date();
+      document.getElementById('adv-startmonth').value = now.getMonth();
+      document.getElementById('adv-startyear').value = now.getFullYear();
+    }
+
+    function buildMonthOptions() {
+      const startMonthIdx = parseInt(document.getElementById('adv-startmonth').value) || 0;
+      const startYear = parseInt(document.getElementById('adv-startyear').value) || new Date().getFullYear();
+      const years = Math.max(1, parseInt(document.getElementById('adv-years').value) || 1);
+      const months = years * 12;
+      let opts = '';
+      for (let t = 1; t <= months; t++) {
+        const cal = monthLabel(startMonthIdx, startYear, t);
+        opts += `<option value="${t}">${cal.full}</option>`;
+      }
+      return opts;
+    }
+
+    function addLumpsumRow() {
+      const list = document.getElementById('extra-lumpsum-list');
+      const row = document.createElement('div');
+      row.className = 'extra-lumpsum-row';
+      row.innerHTML = `
+        <select class="extra-month">${buildMonthOptions()}</select>
+        <input type="text" class="extra-amount" placeholder="e.g., 10,00,000" oninput="formatAmountOnly(this)">
+        <button type="button" class="remove-btn" onclick="this.parentElement.remove()" aria-label="Remove">✕</button>
+      `;
+      list.appendChild(row);
+    }
+
+    function downloadPDF() {
+      if (!lastCalc) calculateAdvanceFee();
+      if (!lastCalc) return;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const prevTitle = document.title;
+      document.title = `Finnovate-Fee-Calculation-${dateStr}`;
+      const restore = () => {
+        document.title = prevTitle;
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+      window.print();
+    }
+
+    initStartMonth();
+    toggleSipTiming();
   </script>
 </body>
 </html>
